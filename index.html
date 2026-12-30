@@ -19,10 +19,12 @@
     a { text-decoration:none; color:inherit; }
     .container { max-width:1280px; margin:0 auto; padding:0 20px; }
 
+    /* Top bar */
     .top-bar { background:var(--purple); color:#fff; font-size:0.85rem; padding:8px 0; }
     .top-inner { display:flex; justify-content:space-between; align-items:center; }
     .top-links a { margin-left:18px; color:#fff; }
 
+    /* Header */
     .header { background:#fff; border-bottom:1px solid #eee; padding:15px 0; }
     .header-inner { display:flex; align-items:center; gap:30px; }
     .logo { font-family:'Playfair Display',serif; font-size:1.9rem; font-weight:700; color:var(--purple); }
@@ -34,23 +36,48 @@
     .header-icons a { text-align:center; font-size:0.85rem; }
     .header-icons span { display:block; font-size:1.4rem; }
 
+    /* Nav */
     .main-nav { background:#fff; border-bottom:1px solid #eee; }
     .nav-links { display:flex; gap:22px; list-style:none; padding:12px 0; font-weight:500; font-size:0.95rem; }
     .nav-links a:hover { color:var(--pink); }
 
-    .hero-slider { position:relative; height:420px; overflow:hidden; background:linear-gradient(135deg,#4A1250,#8B2C8B); }
-    .slide-inner { display:flex; justify-content:space-between; align-items:center; height:100%; }
+    /* Hero */
+
+    .hero-slider { position:relative; height:480px; overflow:hidden; }
+    .slide { position:absolute; inset:0; opacity:0; transition:opacity 0.8s ease; display:flex; align-items:center; }
+    .slide.active { opacity:1; z-index:1; }
+    .slide-inner { display:flex; justify-content:space-between; align-items:center; width:100%; }
     .slide-text { max-width:520px; color:#fff; }
     .slide-badge { letter-spacing:1.5px; font-weight:600; font-size:0.85rem; margin-bottom:10px; opacity:0.9; }
     .slide-text h1 { font-family:'Playfair Display',serif; font-size:3.2rem; line-height:1.1; margin-bottom:12px; }
     .slide-text p { font-size:1.1rem; margin-bottom:22px; opacity:0.95; }
-    .btn-pink { background:var(--pink); color:#fff; padding:12px 28px; border-radius:6px; font-weight:600; display:inline-block; }
-    .btn-pink:hover { background:var(--hot-pink); }
-
+    .slide-products { display:flex; gap:12px; }
+    .slide-products img { width:140px; height:160px; object-fit:cover; border-radius:12px; border:3px solid rgba(255,255,255,0.3); box-shadow:0 8px 20px rgba(0,0,0,0.3); }
+    .slider-dots { position:absolute; bottom:20px; left:50%; transform:translateX(-50%); display:flex; gap:10px; z-index:2; }
+    .dot { width:12px; height:12px; border-radius:50%; background:rgba(255,255,255,0.4); cursor:pointer; }
+    .dot.active { background:#fff; }
     .benefits-bar { background:#f8f8f8; padding:25px 0; border-bottom:1px solid #eee; }
     .benefits-inner { display:flex; justify-content:space-between; text-align:center; font-size:0.9rem; }
     .benefits-inner div { flex:1; padding:0 10px; }
+    @media(max-width:900px){
+      .hero-slider { height:auto; padding:60px 0; }
+      .slide { position:relative; opacity:1; display:none; }
+      .slide.active { display:flex; }
+      .slide-inner { flex-direction:column; text-align:center; }
+      .slide-products { margin-top:25px; justify-content:center; }
+      .slide-products img { width:100px; height:110px; }
+      .benefits-inner { flex-wrap:wrap; gap:15px; }
+    }
 
+    .hero-content { max-width:550px; }
+    .hero h1 { font-family:'Playfair Display',serif; font-size:3.4rem; line-height:1.1; margin-bottom:15px; }
+    .hero p { font-size:1.15rem; margin-bottom:25px; opacity:0.95; }
+    .btn-pink { background:var(--pink); color:#fff; padding:12px 28px; border-radius:6px; font-weight:600; display:inline-block; }
+    .btn-pink:hover { background:var(--hot-pink); }
+    .hero-images { position:absolute; right:40px; top:50%; transform:translateY(-50%); display:flex; gap:15px; }
+    .hero-images img { width:160px; height:160px; object-fit:cover; border-radius:12px; border:3px solid rgba(255,255,255,0.2); }
+
+    /* Products section */
     .products-section { padding:50px 0; background:var(--light-bg); }
     .products-layout { display:grid; grid-template-columns:240px 1fr; gap:30px; }
     .sidebar { background:#fff; padding:20px; border-radius:8px; height:fit-content; }
@@ -58,32 +85,73 @@
     .sidebar label { display:block; font-size:0.88rem; margin:6px 0; cursor:pointer; }
     .products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:20px; }
     .product-card { background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
-    .product-card img { width:100%; height:200px; object-fit:cover; background:#f0f0f0; }
+    .product-card img { width:100%; height:200px; object-fit:cover; }
     .product-body { padding:14px; }
-    .product-body h3 { font-size:0.95rem; margin-bottom:10px; min-height:40px; }
-    .btn-ask { width:100%; background:var(--pink); color:#fff; border:none; padding:12px 10px; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.95rem; }
+    .product-body h3 { font-size:0.95rem; margin-bottom:6px; min-height:40px; }
+    .btn-ask { width:100%; background:var(--pink); color:#fff; border:none; padding:12px 10px; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.95rem; transition:background 0.2s; }
     .btn-ask:hover { background:var(--hot-pink); }
+    .btn-ask:active { transform:scale(0.98); }
 
+    /* Videos */
+    .videos { padding:50px 0; }
+    .videos h2 { text-align:center; color:var(--purple); margin-bottom:25px; font-family:'Playfair Display',serif; }
+    .video-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:25px; }
+    .video-grid video { width:100%; border-radius:8px; }
+
+    /* Contact */
     .contact { padding:60px 0; background:#fff; }
     .contact h2 { text-align:center; color:var(--purple); margin-bottom:30px; font-family:'Playfair Display',serif; }
     .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
     .contact-item { margin-bottom:18px; }
     .contact-item h3 { color:var(--purple); margin-bottom:4px; }
 
+    /* Cart */
+    .cart-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.5); display:none; z-index:1000; }
+    .cart-sidebar { position:fixed; top:0; right:-420px; width:400px; height:100%; background:#fff; z-index:1001; transition:0.35s; display:flex; flex-direction:column; }
+    .cart-sidebar.open { right:0; }
+    .cart-header { padding:18px 20px; border-bottom:1px solid #eee; display:flex; justify-content:space-between; align-items:center; background:var(--purple); color:#fff; }
+    .cart-items { flex:1; overflow-y:auto; padding:20px; }
+    .cart-footer { padding:20px; border-top:1px solid #eee; }
+    .checkout-btn { width:100%; background:var(--pink); color:#fff; border:none; padding:14px; border-radius:6px; font-weight:600; cursor:pointer; }
+
     footer { background:var(--deep-purple); color:#fff; text-align:center; padding:30px 0; font-size:0.9rem; }
 
+
     @media (max-width: 768px) {
-      .top-inner { flex-direction:column; gap:6px; text-align:center; }
-      .header-inner { flex-wrap:wrap; gap:12px; }
-      .search-box { order:3; max-width:100%; width:100%; }
-      .nav-links { flex-wrap:wrap; gap:12px; justify-content:center; }
-      .hero-slider { height:auto; padding:50px 0; }
-      .slide-inner { flex-direction:column; text-align:center; }
-      .slide-text h1 { font-size:2.2rem; }
+      .top-bar .top-inner { flex-direction: column; gap: 6px; text-align: center; }
+      .header-inner { flex-wrap: wrap; gap: 12px; }
+      .search-box { order: 3; max-width: 100%; width: 100%; }
+      .header-icons { gap: 15px; }
+      .nav-links { flex-wrap: wrap; gap: 12px; font-size: 0.9rem; justify-content: center; }
+      .hero-slider { height: auto; }
+      .slide { position: relative; opacity: 1; display: none; padding: 40px 0; }
+      .slide.active { display: flex; }
+      .slide-inner { flex-direction: column; text-align: center; }
+      .slide-text h1 { font-size: 2.2rem; }
+      .slide-products { margin-top: 20px; justify-content: center; flex-wrap: wrap; }
+      .slide-products img { width: 90px; height: 100px; }
+      .benefits-inner { flex-direction: column; gap: 12px; }
+      .products-layout { grid-template-columns: 1fr; }
+      .sidebar { display: block; margin-bottom: 20px; }
+      .products-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+      .product-card img { height: 160px; }
+      .product-body h3 { font-size: 0.85rem; min-height: 36px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .cart-sidebar { width: 100%; right: -100%; }
+      .video-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .slide-text h1 { font-size: 1.8rem; }
+    }
+
+    @media (max-width:900px) {
       .products-layout { grid-template-columns:1fr; }
-      .sidebar { margin-bottom:20px; }
-      .products-grid { grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); }
+      .sidebar { display:none; }
+      .hero-images { display:none; }
+      .hero h1 { font-size:2.4rem; }
       .contact-grid { grid-template-columns:1fr; }
+      .cart-sidebar { width:100%; right:-100%; }
     }
   </style>
 </head>
@@ -106,8 +174,9 @@
         <button>Search</button>
       </div>
       <div class="header-icons">
-        <a href="#contact"><span>👤</span>Contact</a>
-        <a href="https://wa.me/254708360172"><span>💬</span>WhatsApp</a>
+        <a href="#"><span>🎁</span>Offers</a>
+        <a href="#contact"><span>👤</span>Account</a>
+        <a href="#" id="openCart"><span>🛒</span>Cart <span id="cartCount">0</span></a>
       </div>
     </div>
   </header>
@@ -126,44 +195,99 @@
   </nav>
 
   <section id="home" class="hero-slider">
-    <div class="container slide-inner">
-      <div class="slide-text">
-        <p class="slide-badge">CERTIFIED BEAUTY SPECIALIST</p>
-        <h1>Glow Goals<br>Healthy Skin</h1>
-        <p>Premium skincare for radiant results in Ruiru, Kenya.</p>
-        <a href="#products" class="btn-pink">Shop Now →</a>
+    <div class="slide active" style="background:linear-gradient(135deg,#4A1250,#8B2C8B);">
+      <div class="container slide-inner">
+        <div class="slide-text">
+          <p class="slide-badge">CERTIFIED BEAUTY SPECIALIST</p>
+          <h1>Glow Goals<br>Healthy Skin</h1>
+          <p>Premium skincare for radiant results in Ruiru, Kenya.</p>
+          <a href="#products" class="btn-pink">Shop Now →</a>
+        </div>
+        <div class="slide-products">
+          <img src="images/product_1.jpg" alt="">
+          <img src="images/product_2.jpg" alt="">
+          <img src="images/product_3.jpg" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="slide" style="background:linear-gradient(135deg,#C2185B,#E91E63);">
+      <div class="container slide-inner">
+        <div class="slide-text">
+          <p class="slide-badge">GLOW GOALS ✨</p>
+          <h1>Brighten &<br>Hydrate</h1>
+          <p>Discover body oils, lotions & serums for glowing skin.</p>
+          <a href="#products" class="btn-pink">Explore Products →</a>
+        </div>
+        <div class="slide-products">
+          <img src="images/product_4.jpg" alt="">
+          <img src="images/product_5.jpg" alt="">
+          <img src="images/product_6.jpg" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="slide" style="background:linear-gradient(135deg,#5A2D8C,#7B4BC0);">
+      <div class="container slide-inner">
+        <div class="slide-text">
+          <p class="slide-badge">RUIRU | KENYA</p>
+          <h1>Shop Local<br>Get Results</h1>
+          <p>Visit us at Tulivu Arcade, Shop 16 or order on WhatsApp.</p>
+          <a href="https://wa.me/254708360172" class="btn-pink">Order Now →</a>
+        </div>
+        <div class="slide-products">
+          <img src="images/product_7.jpg" alt="">
+          <img src="images/product_4.jpg" alt="">
+          <img src="images/product_8.jpg" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="slider-dots">
+      <span class="dot active" onclick="goToSlide(0)"></span>
+      <span class="dot" onclick="goToSlide(1)"></span>
+      <span class="dot" onclick="goToSlide(2)"></span>
+    </div>
+  </section>
+
+  <section class="benefits-bar">
+    <div class="container benefits-inner">
+      <div><strong>Certified Specialist</strong><br>Expert skincare advice</div>
+      <div><strong>Genuine Products</strong><br>100% authentic brands</div>
+      <div><strong>Fast Local Delivery</strong><br>Ruiru & Nairobi</div>
+      <div><strong>WhatsApp Orders</strong><br>+254 708 360172</div>
+      <div><strong>Visit Our Shop</strong><br>Tulivu Arcade, Shop 16</div>
+    </div>
+  </section>
+
+  <section id="products" class="products-section">
+    <div class="container">
+      <div class="products-layout">
+        <aside class="sidebar">
+          <h3>By Category</h3>
+          <label><input type="checkbox" class="filter-cat" value="Body Care"> Body Care</label>
+          <label><input type="checkbox" class="filter-cat" value="Face Care"> Face Care</label>
+          <label><input type="checkbox" class="filter-cat" value="Sunscreen"> Sunscreen</label>
+          <label><input type="checkbox" class="filter-cat" value="Serums"> Serums</label>
+          <h3>By Concern</h3>
+          <label><input type="checkbox" class="filter-concern" value="Brightening"> Brightening</label>
+          <label><input type="checkbox" class="filter-concern" value="Hydration"> Hydration</label>
+          <label><input type="checkbox" class="filter-concern" value="Acne"> Acne</label>
+          <h3>On Sale</h3>
+          <label><input type="checkbox" class="filter-sale" value="sale"> On Sale</label>
+        </aside>
+        <div>
+          <h2 style="color:var(--purple); margin-bottom:8px; font-family:'Playfair Display',serif;">Our Products</h2>
+          <p style="margin-bottom:20px; color:#666;">Tap a product to ask us about it on WhatsApp.</p>
+          <div class="products-grid" id="productsGrid"></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="benefits-bar">
-    <div class="container benefits-inner">
-      <div>🚚 Free Delivery above KSh 2,500</div>
-      <div>✅ Authentic Products</div>
-      <div>💬 Fast WhatsApp Support</div>
-      <div>📍 Ruiru & Nairobi</div>
-    </div>
-  </div>
-
-  <section id="products" class="products-section">
-    <div class="container products-layout">
-      <aside class="sidebar">
-        <h3>By Category</h3>
-        <label><input type="checkbox" class="filter-cat" value="Body Care"> Body Care</label>
-        <label><input type="checkbox" class="filter-cat" value="Face Care"> Face Care</label>
-        <label><input type="checkbox" class="filter-cat" value="Sunscreen"> Sunscreen</label>
-        <label><input type="checkbox" class="filter-cat" value="Serums"> Serums</label>
-        <h3>By Concern</h3>
-        <label><input type="checkbox" class="filter-concern" value="Brightening"> Brightening</label>
-        <label><input type="checkbox" class="filter-concern" value="Hydration"> Hydration</label>
-        <label><input type="checkbox" class="filter-concern" value="Acne"> Acne</label>
-        <h3>On Sale</h3>
-        <label><input type="checkbox" class="filter-sale" value="sale"> On Sale</label>
-      </aside>
-      <div>
-        <h2 style="color:var(--purple); margin-bottom:8px; font-family:'Playfair Display',serif;">Our Products</h2>
-        <p style="margin-bottom:20px; color:#666;">Tap any product to ask us about it on WhatsApp.</p>
-        <div class="products-grid" id="productsGrid"></div>
+  <section class="videos">
+    <div class="container">
+      <h2>See Our Products in Action</h2>
+      <div class="video-grid">
+        <video controls poster="images/product_1.jpg"><source src="videos/product_video.mp4" type="video/mp4"></video>
+        <video controls poster="images/product_7.jpg"><source src="videos/product_video.mp4" type="video/mp4"></video>
       </div>
     </div>
   </section>
@@ -179,47 +303,63 @@
           <div class="contact-item"><h3>TikTok</h3><a href="https://www.tiktok.com/@fionahluxecosmetics" target="_blank">@fionahluxecosmetics</a></div>
         </div>
         <div>
-          <div class="contact-item"><h3>Hours</h3><p>Mon – Sat: 9:00 AM – 6:00 PM</p></div>
-          <div class="contact-item"><h3>Free Delivery</h3><p>On all orders above KSh 2,500 within Ruiru & Nairobi</p></div>
+          <p style="margin-bottom:15px;">CERTIFIED BEAUTY SPECIALIST<br>SKINCARE • GLOW GOALS ✨<br>HEALTHY, GLOWING SKIN 🤎</p>
+          <a href="https://wa.me/254708360172" class="btn-pink">Order on WhatsApp</a>
         </div>
       </div>
     </div>
   </section>
 
-  <footer>
-    <div class="container">
-      <p>© 2026 Fionah Luxe Cosmetics. All rights reserved. Ruiru, Kenya.</p>
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="closeCart" style="background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer;">&times;</button>
     </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div style="font-size:1.2rem; font-weight:600; margin-bottom:12px;">Total: KES <span id="cartTotal">0</span></div>
+      <button class="checkout-btn" id="checkoutBtn">Checkout via WhatsApp</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Fionah Luxe Cosmetics • Ruiru, Kenya • +254 708 360172</p>
+    <p style="margin-top:10px; font-size:0.85rem; opacity:0.9;">
+      Website designed and developed by <strong>Alexcomtech Entreprise</strong><br>
+      Contact: info@alexcomtechentreprise.com • WhatsApp +254 715 677 897
+    </p>
   </footer>
 
   <script>
     const products = [
-      {id:1, name:"Vaseline Cera-Glow Body Gel-Oil", desc:"Brightening", img:"https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&h=400&fit=crop"},
-      {id:2, name:"La Roche-Posay Anthelios UVMune 400", desc:"SPF 50+", img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&h=400&fit=crop"},
-      {id:3, name:"Some By Mi Retinol Intense Serum", desc:"Anti-aging", img:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&h=400&fit=crop"},
-      {id:4, name:"Anua Heartleaf Pore Cleansing Foam", desc:"Pore care", img:"https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=400&h=400&fit=crop"},
-      {id:5, name:"The Ordinary Niacinamide 10% + Zinc", desc:"Oil control", img:"https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=400&h=400&fit=crop"},
-      {id:6, name:"Eucerin Oil Control Sun Gel-Cream", desc:"SPF 50+", img:"https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400&h=400&fit=crop"},
-      {id:7, name:"American Dream Cocoa Butter Cream", desc:"Body cream", img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400&h=400&fit=crop"},
-      {id:8, name:"Disaar Hair Removal Spray Foam", desc:"Hair removal", img:"https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&h=400&fit=crop"},
-      {id:9, name:"American Dream Body Cream Set", desc:"Body care", img:"https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=400&h=400&fit=crop"},
-      {id:10, name:"St. Ives Body Lotion Collection", desc:"Body lotion", img:"https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&h=400&fit=crop"},
-      {id:11, name:"Face Facts Ceramide Cleanser", desc:"Cleanser", img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&h=400&fit=crop"},
-      {id:12, name:"CeraVe Hydrating Cleanser", desc:"Cleanser", img:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&h=400&fit=crop"},
-      {id:13, name:"LaurenZa Collagen Body Lotion", desc:"Body lotion", img:"https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=400&h=400&fit=crop"},
-      {id:14, name:"Dove Pampering Body Wash", desc:"Body wash", img:"https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=400&h=400&fit=crop"},
-      {id:15, name:"K-Secret Seoul 1988 Sunscreen", desc:"Sunscreen", img:"https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400&h=400&fit=crop"},
-      {id:16, name:"Summer Fridays Lip Butter Balm", desc:"Lip care", img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400&h=400&fit=crop"},
-      {id:17, name:"AmLactin 12% Lactic Acid Lotion", desc:"Body lotion", img:"https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&h=400&fit=crop"},
-      {id:18, name:"Numbuzin 3 Pore Reset Ampoule", desc:"Serum", img:"https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=400&h=400&fit=crop"},
-      {id:19, name:"Anua Birch 70 Moisture Serum", desc:"Serum", img:"https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&h=400&fit=crop"},
-      {id:20, name:"eos 24H Moisture Body Lotion", desc:"Body lotion", img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&h=400&fit=crop"},
-      {id:21, name:"COSRX Snail 96 Mucin Essence", desc:"Essence", img:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&h=400&fit=crop"},
-      {id:22, name:"Skin1004 Madagascar Centella", desc:"Ampoule", img:"https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=400&h=400&fit=crop"},
-      {id:23, name:"Anua PDRN Hyaluron Mist", desc:"Mist", img:"https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=400&h=400&fit=crop"},
-      {id:24, name:"Eucerin Spotless Brightening Foam", desc:"Cleanser", img:"https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400&h=400&fit=crop"}
+      {id:1,name:"Vaseline Cera-Glow Body Gel-Oil",desc:"Brightening",img:"images/product_1.jpg"},
+      {id:2,name:"La Roche-Posay Anthelios UVMune 400",desc:"SPF 50+",img:"images/product_7.jpg"},
+      {id:3,name:"Some By Mi Retinol Intense Serum",desc:"Anti-aging",img:"images/product_9.jpg"},
+      {id:4,name:"Anua Heartleaf Pore Cleansing Foam",desc:"Pore care",img:"images/product_10.jpg"},
+      {id:5,name:"The Ordinary Niacinamide 10% + Zinc",desc:"Oil control",img:"images/product_2.jpg"},
+      {id:6,name:"Eucerin Oil Control Sun Gel-Cream",desc:"SPF 50+",img:"images/product_4.jpg"},
+      {id:7,name:"American Dream Cocoa Butter Cream",desc:"Body cream",img:"images/product_4.jpg"},
+      {id:8,name:"Disaar Hair Removal Spray Foam",desc:"Hair removal",img:"images/product_11.jpg"},
+      {id:9,name:"American Dream Body Cream Set",desc:"Body care",img:"images/product_12.jpg"},
+      {id:10,name:"St. Ives Body Lotion Collection",desc:"Body lotion",img:"images/product_5.jpg"},
+      {id:11,name:"Face Facts Ceramide Cleanser",desc:"Cleanser",img:"images/product_13.jpg"},
+      {id:12,name:"CeraVe Hydrating Cleanser",desc:"Cleanser",img:"images/product_3.jpg"},
+      {id:13,name:"LaurenZa Collagen Body Lotion",desc:"Body lotion",img:"images/product_6.jpg"},
+      {id:14,name:"Dove Pampering Body Wash",desc:"Body wash",img:"images/product_14.jpg"},
+      {id:15,name:"K-Secret Seoul 1988 Sunscreen",desc:"Sunscreen",img:"images/product_8.jpg"},
+      {id:16,name:"Summer Fridays Lip Butter Balm",desc:"Lip care",img:"images/product_15.jpg"},
+      {id:17,name:"AmLactin 12% Lactic Acid Lotion",desc:"Body lotion",img:"images/product_16.jpg"},
+      {id:18,name:"Numbuzin 3 Pore Reset Ampoule",desc:"Serum",img:"images/product_17.jpg"},
+      {id:19,name:"Anua Birch 70 Moisture Serum",desc:"Serum",img:"images/product_18.jpg"},
+      {id:20,name:"eos 24H Moisture Body Lotion",desc:"Body lotion",img:"images/product_19.jpg"},
+      {id:21,name:"COSRX Snail 96 Mucin Essence",desc:"Essence",img:"images/product_20.jpg"},
+      {id:22,name:"Skin1004 Madagascar Centella",desc:"Ampoule",img:"images/product_21.jpg"},
+      {id:23,name:"Anua PDRN Hyaluron Mist",desc:"Mist",img:"images/product_22.jpg"},
+      {id:24,name:"Eucerin Spotless Brightening Foam",desc:"Cleanser",img:"images/product_23.jpg"}
     ];
 
+    // Assign categories and concerns for filtering
     products.forEach(p => {
       const n = p.name.toLowerCase();
       const d = (p.desc || "").toLowerCase();
@@ -244,6 +384,10 @@
       p.onSale = [1,5,8,13,17,21].includes(p.id);
     });
 
+
+    let cart = JSON.parse(localStorage.getItem('fionahCart')) || [];
+    let prices = JSON.parse(localStorage.getItem('fionahPrices')) || {};
+
     function renderProducts(filtered = null) {
       const list = filtered || products;
       const grid = document.getElementById('productsGrid');
@@ -262,17 +406,96 @@
       `).join('');
     }
 
-    function askAboutProduct(name) {
-      const msg = encodeURIComponent("Hello Fionah Luxe Cosmetics! I would like to ask about: " + name);
-      window.open("https://wa.me/254708360172?text=" + msg, "_blank");
-    }
-
     document.getElementById('productsGrid').addEventListener('click', function(e) {
       if (e.target.classList.contains('btn-ask')) {
-        askAboutProduct(e.target.dataset.name);
+        const name = e.target.dataset.name;
+        const msg = encodeURIComponent("Hello Fionah Luxe Cosmetics! I would like to ask about: " + name);
+        window.open("https://wa.me/254708360172?text=" + msg, "_blank");
       }
     });
 
+    function saveCart() { localStorage.setItem('fionahCart', JSON.stringify(cart)); }
+    function updateCart() {
+      document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cartTotal').textContent = total.toLocaleString();
+      document.getElementById('cartItems').innerHTML = cart.length ? cart.map(i => `
+        <div style="display:flex;gap:12px;margin-bottom:15px;border-bottom:1px solid #eee;padding-bottom:10px;">
+          <img src="${i.img}" style="width:60px;height:60px;object-fit:cover;border-radius:6px;">
+          <div style="flex:1;">
+            <strong style="font-size:0.9rem;">${i.name}</strong><br>
+            <span style="font-size:0.85rem;">KES ${i.price} × ${i.qty}</span>
+            <div style="margin-top:6px;">
+              <button onclick="changeQty(${i.id},-1)" style="padding:2px 8px;">−</button>
+              <button onclick="changeQty(${i.id},1)" style="padding:2px 8px;">+</button>
+              <button onclick="removeItem(${i.id})" style="color:#e74c3c;background:none;border:none;cursor:pointer;font-size:0.8rem;">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('') : '<p style="text-align:center;color:#999;padding:40px 0;">Your cart is empty</p>';
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (item) {
+        item.qty += delta;
+        if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      }
+      saveCart(); updateCart();
+    }
+    function removeItem(id) {
+      cart = cart.filter(i => i.id !== id);
+      saveCart(); updateCart();
+    }
+    function openCart() {
+      document.getElementById('cartSidebar').classList.add('open');
+      document.getElementById('cartOverlay').style.display = 'block';
+    }
+    function closeCart() {
+      document.getElementById('cartSidebar').classList.remove('open');
+      document.getElementById('cartOverlay').style.display = 'none';
+    }
+
+    document.getElementById('openCart').onclick = e => { e.preventDefault(); openCart(); };
+    document.getElementById('closeCart').onclick = closeCart;
+    document.getElementById('cartOverlay').onclick = closeCart;
+    document.getElementById('checkoutBtn').onclick = () => {
+      if (!cart.length) return;
+      let msg = "Hello Fionah Luxe Cosmetics! I would like to order:\\n\\n";
+      cart.forEach(i => msg += `• ${i.name} × ${i.qty} – KES ${(i.price * i.qty).toLocaleString()}\\n`);
+      msg += `\\nTotal: KES ${cart.reduce((s,i)=>s+i.price*i.qty,0).toLocaleString()}\\n\\nPlease confirm.`;
+      window.open(`https://wa.me/254708360172?text=${encodeURIComponent(msg)}`, '_blank');
+    };
+
+    // Simple search
+    document.getElementById('searchInput').oninput = e => {
+      const q = e.target.value.toLowerCase();
+      document.querySelectorAll('.product-card').forEach(card => {
+        const name = card.querySelector('h3').textContent.toLowerCase();
+        card.style.display = name.includes(q) ? '' : 'none';
+      });
+    };
+
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    function goToSlide(n) {
+      slides[currentSlide].classList.remove('active');
+      dots[currentSlide].classList.remove('active');
+      currentSlide = n;
+      slides[currentSlide].classList.add('active');
+      dots[currentSlide].classList.add('active');
+    }
+    function nextSlide() {
+      goToSlide((currentSlide + 1) % slides.length);
+    }
+    setInterval(nextSlide, 5000);
+    window.goToSlide = goToSlide;
+
+    window.changeQty = changeQty;
+    window.removeItem = removeItem;
+    
     function applyFilters() {
       const selectedCats = Array.from(document.querySelectorAll('.filter-cat:checked')).map(el => el.value);
       const selectedConcerns = Array.from(document.querySelectorAll('.filter-concern:checked')).map(el => el.value);
@@ -288,14 +511,8 @@
       cb.addEventListener('change', applyFilters);
     });
 
-    document.getElementById('searchInput').oninput = e => {
-      const q = e.target.value.toLowerCase();
-      const filtered = products.filter(p => p.name.toLowerCase().includes(q));
-      renderProducts(filtered);
-    };
-
     renderProducts();
+    updateCart();
   </script>
 </body>
 </html>
-
